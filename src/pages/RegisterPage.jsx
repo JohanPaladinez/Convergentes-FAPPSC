@@ -14,58 +14,83 @@ function RegisterPage() {
 
   useEffect(() => {
     if (isAuthenticated) navigate("/notes");
-  }, [isAuthenticated]);
+  }, [isAuthenticated, navigate]);
 
   const onSubmit = handleSubmit(async (values) => {
     signup(values);
   });
+
   return (
-    <div className="bg-zinc-800 max-w-md p-10 rounded-md">
-      {registerErrors.map((error, i) => (
-        <div className="bg-red-500 p-2 text-white" key={i}>
-          {error}
-        </div>
-      ))}
-      <form onSubmit={onSubmit}>
-        <input
-          type="text"
-          {...register("username", { required: true })}
-          className="w-full bg-zinc-700 text-white px-4 py-2 rounded-md my-2"
-          placeholder="Username"
-        />
-        {errors.username && (
-          <p className="text-red-500">Username is required</p>
-        )}
-        <input
-          type="email"
-          {...register("email", { required: true })}
-          className="w-full bg-zinc-700 text-white px-4 py-2 rounded-md my-2"
-          placeholder="Email"
-        />
-        {errors.email && <p className="text-red-500">Email is required</p>}
-        <input
-          type="password"
-          {...register("password", { required: true })}
-          className="w-full bg-zinc-700 text-white px-4 py-2 rounded-md my-2"
-          placeholder="Password"
-        />
-        {errors.password && (
-          <p className="text-red-500">Password is required</p>
-        )}
-        <button
-          className="bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-green-700 active:scale-95 transition"
-          type="submit"
-        >
-          Register
-        </button>
-      </form>
-      <p className="flex gap-x-2 justify-between">
-        Already have an account?{" "}
-        <Link to="/login" className="text-sky-500">
-          Sign in
-        </Link>
-      </p>
+    <div className="flex min-h-[calc(100vh-100px)] items-center justify-center bg-gray-50 px-4">
+      <div className="w-full max-w-md rounded-2xl bg-white border border-gray-200 shadow-lg p-8">
+        <h1 className="text-2xl font-bold text-gray-900">Register</h1>
+
+        {registerErrors.map((error, i) => (
+          <div
+            key={i}
+            className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-red-700"
+          >
+            {error}
+          </div>
+        ))}
+
+        <form onSubmit={onSubmit} className="mt-6 space-y-4">
+          <div className="space-y-1.5">
+            <input
+              type="text"
+              {...register("username", { required: true })}
+              placeholder="Username"
+              className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition"
+            />
+            {errors.username && (
+              <p className="text-sm text-red-500">Username is required</p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <input
+              type="email"
+              {...register("email", { required: true })}
+              placeholder="Email"
+              className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition"
+            />
+            {errors.email && (
+              <p className="text-sm text-red-500">Email is required</p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <input
+              type="password"
+              {...register("password", { required: true })}
+              placeholder="Password"
+              className="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 transition"
+            />
+            {errors.password && (
+              <p className="text-sm text-red-500">Password is required</p>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition"
+          >
+            Register
+          </button>
+        </form>
+
+        <p className="mt-4 flex items-center justify-between text-sm text-gray-600">
+          <span>Already have an account?</span>
+          <Link
+            to="/login"
+            className="font-medium text-indigo-600 hover:text-indigo-500 hover:underline transition"
+          >
+            Sign in
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }
+
 export default RegisterPage;

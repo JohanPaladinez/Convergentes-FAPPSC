@@ -5,7 +5,7 @@ function Navbar1() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
-    <nav className="bg-gray-800">
+    <nav className="sticky top-0 z-40 bg-slate-900 text-white border-b border-white/10">
       <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
         <div className="relative flex h-16 items-center justify-between">
           {/* Botón del menú móvil */}
@@ -13,7 +13,7 @@ function Navbar1() {
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               type="button"
-              className="relative inline-flex items-center justify-center rounded-md p-2 text-gray-400 hover:bg-gray-700 hover:text-white focus:ring-2 focus:ring-white focus:outline-none"
+              className="relative inline-flex items-center justify-center rounded-md p-2 text-slate-200 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-white/50"
               aria-controls="mobile-menu"
               aria-expanded={menuOpen}
             >
@@ -43,7 +43,7 @@ function Navbar1() {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    d="M3 6h18M3 12h18m-18 6h18"
+                    d="M3 6h18M3 12h18M3 18h18"
                   />
                 </svg>
               )}
@@ -60,16 +60,16 @@ function Navbar1() {
               />
             </div>
             <div className="hidden sm:ml-6 sm:block">
-              <div className="flex space-x-4">
+              <div className="flex space-x-2">
                 <a
                   href="/"
-                  className="rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white"
+                  className="rounded-lg bg-slate-800 px-3 py-2 text-sm font-medium text-white"
                 >
                   Home
                 </a>
                 <a
                   href="/about"
-                  className="rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white"
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800 hover:text-white transition"
                 >
                   About
                 </a>
@@ -81,26 +81,26 @@ function Navbar1() {
           <div className="relative ml-3">
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="relative flex rounded-full bg-gray-800 text-sm focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-gray-800"
+              className="relative flex rounded-full focus:outline-none focus:ring-2 focus:ring-white/60"
             >
               <img
-                className="size-8 rounded-full"
+                className="size-8 rounded-full ring-2 ring-white/15 object-cover"
                 src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
                 alt="User"
               />
             </button>
 
             {dropdownOpen && (
-              <div className="absolute right-0 z-10 mt-2 w-48 origin-top-right rounded-md bg-white py-1 shadow-lg ring-1 ring-black/5">
+              <div className="absolute right-0 z-50 mt-2 w-48 origin-top-right rounded-xl bg-white py-1 shadow-lg ring-1 ring-black/5">
                 <a
                   href="/login"
-                  className="block px-4 py-2 text-sm text-gray-700"
+                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                 >
                   Login
                 </a>
                 <a
                   href="/register"
-                  className="block px-4 py-2 text-sm text-gray-700"
+                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                 >
                   Register
                 </a>
@@ -113,16 +113,16 @@ function Navbar1() {
       {/* Menú móvil */}
       {menuOpen && (
         <div className="sm:hidden" id="mobile-menu">
-          <div className="space-y-1 px-2 pt-2 pb-3">
+          <div className="space-y-1 px-2 pt-2 pb-3 border-t border-white/10">
             <a
               href="/"
-              className="block rounded-md bg-gray-900 px-3 py-2 text-base font-medium text-white"
+              className="block rounded-lg bg-slate-800 px-3 py-2 text-base font-medium text-white"
             >
               Home
             </a>
             <a
               href="/about"
-              className="block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-white"
+              className="block rounded-lg px-3 py-2 text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-white transition"
             >
               About
             </a>

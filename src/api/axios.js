@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const instace = axios.create({
-  baseURL: "http://localhost:3000/api",
+  baseURL: "http://192.168.0.108:3000/api",
   withCredentials: true,
 });
 
